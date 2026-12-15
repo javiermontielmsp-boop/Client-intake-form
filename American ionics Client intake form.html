@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>American Ionics — Secure Financing Application</title>
+<style>
+  :root {
+    --bg: #eef3f6;
+    --surface: #ffffff;
+    --ink: #12222e;
+    --muted: #5a6b78;
+    --line: #d5dee5;
+    --accent: #0b6e8a;
+    --accent-dark: #084f64;
+    --error: #b3261e;
+    --ok: #1d7a4d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1920;
+      --surface: #15252e;
+      --ink: #e8f0f4;
+      --muted: #9bb0bc;
+      --line: #2a404c;
+      --accent: #3fb4d4;
+      --accent-dark: #66c6e0;
+      --error: #ff8a80;
+      --ok: #6fd6a0;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.5 "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+    padding: 24px 16px 64px;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  header { margin-bottom: 20px; }
+  .lock { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--accent-dark); font-weight: 600; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.15; margin: 8px 0 4px; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--muted); }
+  form { display: grid; gap: 16px; }
+  fieldset {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 10px;
+    margin: 0;
+    padding: 20px 18px 22px;
+    min-width: 0;
+  }
+  legend { font-family: Georgia, serif; font-size: 20px; font-weight: 700; padding: 0 8px; margin-left: -8px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .full { grid-column: 1 / -1; }
+  label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+  input[type=text], input[type=email], input[type=tel], input[type=password] {
+    width: 100%;
+    font: inherit;
+    padding: 11px 12px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  input:focus-visible, button:focus-visible, .file:focus-within, input[type=checkbox]:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .hint { font-size: 13px; color: var(--muted); margin-top: 5px; }
+  .file {
+    display: block;
+    border: 1.5px dashed var(--line);
+    border-radius: 8px;
+    padding: 14px;
+    cursor: pointer;
+    background: var(--bg);
+    font-weight: 400;
+  }
+  .file strong { display: block; font-size: 14px; }
+  .file span { color: var(--muted); font-size: 13px; }
+  .file input { display: block; margin-top: 8px; max-width: 100%; font-size: 14px; color: var(--ink); }
+  .disclosures {
+    max-height: 260px;
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    color: var(--muted);
+    background: var(--bg);
+  }
+  .disclosures p { margin: 0 0 12px; }
+  .disclosures p:last-child { margin-bottom: 0; }
+  .disclosures b { color: var(--ink); }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; margin: 14px 0; font-size: 14.5px; }
+  .check input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+  button {
+    font: inherit;
+    font-weight: 700;
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: 14px 20px;
+    cursor: pointer;
+    width: 100%;
+  }
+  @media (prefers-color-scheme: dark) { button { color: #06212b; } }
+  button:hover { background: var(--accent-dark); color: #fff; }
+  button[disabled] { opacity: .6; cursor: wait; }
+  .status { padding: 14px 16px; border-radius: 8px; font-size: 15px; display: none; }
+  .status.show { display: block; }
+  .status.err { border: 1px solid var(--error); color: var(--error); }
+  .status.ok { border: 1px solid var(--ok); color: var(--ok); }
+  .hp { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+  @media (max-width: 520px) {
+    .grid { grid-template-columns: 1fr; }
+    h1 { font-size: 29px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="lock">🔒 Secure &amp; encrypted connection</div>
+    <h1>American Ionics</h1>
+    <p>Financing application. It takes about 3 minutes.</p>
+  </header>
+
+  <form id="app" novalidate>
+    <!-- FormSubmit settings -->
+    <input type="hidden" name="_subject" value="New American Ionics financing application">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <div class="hp" aria-hidden="true"><label>Leave blank <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+    <fieldset>
+      <legend>Your information</legend>
+      <div class="grid">
+        <div><label for="first">First name</label><input id="first" name="First name" type="text" autocomplete="given-name" required></div>
+        <div><label for="last">Last name</label><input id="last" name="Last name" type="text" autocomplete="family-name" required></div>
+        <div><label for="email">Email</label><input id="email" name="Email" type="email" autocomplete="email" required></div>
+        <div><label for="phone">Phone</label><input id="phone" name="Phone" type="tel" autocomplete="tel" required></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Home address</legend>
+      <div class="grid">
+        <div class="full"><label for="street">Street address</label><input id="street" name="Street address" type="text" autocomplete="street-address" required></div>
+        <div><label for="city">City</label><input id="city" name="City" type="text" autocomplete="address-level2" required></div>
+        <div class="grid" style="gap:14px">
+          <div><label for="state">State</label><input id="state" name="State" type="text" maxlength="2" autocomplete="address-level1" required></div>
+          <div><label for="zip">ZIP</label><input id="zip" name="ZIP" type="text" inputmode="numeric" maxlength="10" autocomplete="postal-code" required></div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Identity verification</legend>
+      <div class="grid">
+        <div class="full">
+          <label for="ssn">Social Security Number</label>
+          <input id="ssn" name="Social Security Number" type="password" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="•••-••-••••" required>
+          <div class="hint">Hidden as you type.</div>
+        </div>
+        <div class="full">
+          <label class="file" for="idfront">
+            <strong>Driver's license or ID — front</strong>
+            <span>Tap to take a photo or upload</span>
+            <input id="idfront" name="ID front" type="file" accept="image/*,application/pdf" capture="environment" required>
+          </label>
+        </div>
+        <div class="full">
+          <label class="file" for="idback">
+            <strong>Driver's license or ID — back</strong>
+            <span>Tap to take a photo or upload</span>
+            <input id="idback" name="ID back" type="file" accept="image/*,application/pdf" capture="environment" required>
+          </label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Authorization &amp; disclosures</legend>
+      <div class="disclosures" tabindex="0" aria-label="Authorization and disclosures">
+        <p><b>Credit Report Authorization.</b> By signing below, I authorize American Ionics, its affiliates, and the lenders and finance sources it works with to obtain consumer credit reports and other information about me from one or more consumer reporting agencies, as permitted by the federal Fair Credit Reporting Act (15 U.S.C. § 1681 et seq.) and the California Consumer Credit Reporting Agencies Act (Cal. Civ. Code § 1785.1 et seq.), for the purpose of evaluating my application for credit or financing, and for updating, renewing, reviewing or collecting any credit extended. I understand this may result in a “hard” inquiry on my credit file.</p>
+        <p><b>Use of Social Security Number and Driver's License.</b> My Social Security Number and driver's license image are collected only to verify my identity, prevent fraud, and obtain credit reports in connection with this financing request. They will not be publicly displayed, sold, or used for any unrelated purpose, consistent with Cal. Civ. Code § 1798.85 and § 1798.81.5, and will be protected with reasonable security measures.</p>
+        <p><b>Notice at Collection (California Consumer Privacy Act).</b> We collect identifiers (name, address, phone, email, Social Security Number, driver's license image) and financial information to process your financing application, verify your identity, and comply with law. We share this information with lenders and service providers solely to process your request. We do not sell or share your personal information for cross-context behavioral advertising. We retain it only as long as needed for these purposes or as required by law. California residents may request to know, correct, or delete their personal information, and may limit the use of sensitive personal information, by contacting us. We will not discriminate against you for exercising these rights.</p>
+        <p><b>Accuracy and Electronic Signature.</b> I certify that the information I provide is true and complete. I agree that typing my name below is my electronic signature under the federal E-SIGN Act and the California Uniform Electronic Transactions Act (Cal. Civ. Code § 1633.1 et seq.) and has the same effect as a handwritten signature. This authorization remains valid for the duration of my application and any resulting account. I may request a copy of this authorization.</p>
+      </div>
+      <label class="check" for="agree">
+        <input id="agree" name="Agreed to disclosures" type="checkbox" value="Yes" required>
+        <span>I have read and agree to the authorization and disclosures above, including permission to obtain my credit report.</span>
+      </label>
+      <label for="sig">Type your full legal name as your signature</label>
+      <input id="sig" name="Electronic signature" type="text" autocomplete="name" required>
+    </fieldset>
+
+    <div id="status" class="status" role="alert"></div>
+    <button type="submit" id="send">Send application</button>
+  </form>
+</div>
+
+<script>
+(function () {
+  var TO = "Javiermontielmsp@icloud.com";
+  var ENDPOINT = "https://formsubmit.co/ajax/" + encodeURIComponent(TO);
+  var MAX_MB = 5;
+
+  var form = document.getElementById("app");
+  var btn = document.getElementById("send");
+  var statusEl = document.getElementById("status");
+
+  function show(msg, kind) {
+    statusEl.textContent = msg;
+    statusEl.className = "status show " + kind;
+    statusEl.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  // Format SSN as 123-45-6789
+  var ssn = document.getElementById("ssn");
+  ssn.addEventListener("input", function () {
+    var d = ssn.value.replace(/\D/g, "").slice(0, 9);
+    var out = d;
+    if (d.length > 5) out = d.slice(0, 3) + "-" + d.slice(3, 5) + "-" + d.slice(5);
+    else if (d.length > 3) out = d.slice(0, 3) + "-" + d.slice(3);
+    ssn.value = out;
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    statusEl.className = "status";
+
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (ssn.value.replace(/\D/g, "").length !== 9) {
+      show("Enter your full 9-digit Social Security Number.", "err"); ssn.focus(); return;
+    }
+    var files = [document.getElementById("idfront"), document.getElementById("idback")];
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i].files[0];
+      if (f && f.size > MAX_MB * 1024 * 1024) {
+        show("Each ID photo must be under " + MAX_MB + " MB. Choose a smaller photo and try again.", "err"); return;
+      }
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Sending…";
+
+    fetch(ENDPOINT, { method: "POST", body: new FormData(form), headers: { "Accept": "application/json" } })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j }; }); })
+      .then(function (res) {
+        if (res.ok && String(res.body.success) === "true") {
+          form.reset();
+          form.style.display = "none";
+          show("Application received. Thank you. We will contact you shortly.", "ok");
+        } else {
+          throw new Error(res.body && res.body.message ? res.body.message : "Send failed");
+        }
+      })
+      .catch(function () {
+        show("Your application did not send. Check your connection and try again.", "err");
+        btn.disabled = false;
+        btn.textContent = "Send application";
+      });
+  });
+})();
+</script>
+</body>
+</html>

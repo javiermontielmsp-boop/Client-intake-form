@@ -57,7 +57,7 @@
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .full { grid-column: 1 / -1; }
   label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
-  input[type=text], input[type=email], input[type=tel], input[type=password] {
+  input[type=text], input[type=email], input[type=tel] {
     width: 100%;
     font: inherit;
     padding: 11px 12px;
@@ -126,7 +126,7 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="lock">🔒 Secure &amp; encrypted connection</div>
+    <div class="lock">🔒 Encrypted connection</div>
     <h1>American Ionics</h1>
     <p>Financing application. It takes about 3 minutes.</p>
   </header>
@@ -161,36 +161,11 @@
     </fieldset>
 
     <fieldset>
-      <legend>Identity verification</legend>
-      <div class="grid">
-        <div class="full">
-          <label for="ssn">Social Security Number</label>
-          <input id="ssn" name="Social Security Number" type="password" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="•••-••-••••" required>
-          <div class="hint">Hidden as you type.</div>
-        </div>
-        <div class="full">
-          <label class="file" for="idfront">
-            <strong>Driver's license or ID — front</strong>
-            <span>Tap to take a photo or upload</span>
-            <input id="idfront" name="ID front" type="file" accept="image/*,application/pdf" capture="environment" required>
-          </label>
-        </div>
-        <div class="full">
-          <label class="file" for="idback">
-            <strong>Driver's license or ID — back</strong>
-            <span>Tap to take a photo or upload</span>
-            <input id="idback" name="ID back" type="file" accept="image/*,application/pdf" capture="environment" required>
-          </label>
-        </div>
-      </div>
-    </fieldset>
-
-    <fieldset>
       <legend>Authorization &amp; disclosures</legend>
       <div class="disclosures" tabindex="0" aria-label="Authorization and disclosures">
         <p><b>Credit Report Authorization.</b> By signing below, I authorize American Ionics, its affiliates, and the lenders and finance sources it works with to obtain consumer credit reports and other information about me from one or more consumer reporting agencies, as permitted by the federal Fair Credit Reporting Act (15 U.S.C. § 1681 et seq.) and the California Consumer Credit Reporting Agencies Act (Cal. Civ. Code § 1785.1 et seq.), for the purpose of evaluating my application for credit or financing, and for updating, renewing, reviewing or collecting any credit extended. I understand this may result in a “hard” inquiry on my credit file.</p>
-        <p><b>Use of Social Security Number and Driver's License.</b> My Social Security Number and driver's license image are collected only to verify my identity, prevent fraud, and obtain credit reports in connection with this financing request. They will not be publicly displayed, sold, or used for any unrelated purpose, consistent with Cal. Civ. Code § 1798.85 and § 1798.81.5, and will be protected with reasonable security measures.</p>
-        <p><b>Notice at Collection (California Consumer Privacy Act).</b> We collect identifiers (name, address, phone, email, Social Security Number, driver's license image) and financial information to process your financing application, verify your identity, and comply with law. We share this information with lenders and service providers solely to process your request. We do not sell or share your personal information for cross-context behavioral advertising. We retain it only as long as needed for these purposes or as required by law. California residents may request to know, correct, or delete their personal information, and may limit the use of sensitive personal information, by contacting us. We will not discriminate against you for exercising these rights.</p>
+        <p><b>Information collected by this form.</b> This form collects your name, contact details, home address, agreement to these disclosures, and typed electronic signature. It does not request your Social Security Number or identity document images. If additional identity information is needed, it must be provided separately through a secure channel.</p>
+        <p><b>Notice at Collection (California Consumer Privacy Act).</b> We collect identifiers (name, address, phone, and email) to process your financing application and comply with law. We share this information with lenders and service providers solely to process your request. We do not sell or share your personal information for cross-context behavioral advertising. We retain it only as long as needed for these purposes or as required by law. California residents may request to know, correct, or delete their personal information, and may limit the use of sensitive personal information, by contacting us. We will not discriminate against you for exercising these rights.</p>
         <p><b>Accuracy and Electronic Signature.</b> I certify that the information I provide is true and complete. I agree that typing my name below is my electronic signature under the federal E-SIGN Act and the California Uniform Electronic Transactions Act (Cal. Civ. Code § 1633.1 et seq.) and has the same effect as a handwritten signature. This authorization remains valid for the duration of my application and any resulting account. I may request a copy of this authorization.</p>
       </div>
       <label class="check" for="agree">
@@ -208,10 +183,8 @@
 
 <script>
 (function () {
-  var TO = "Javiermontielmsp@icloud.com";
+  var TO = "docs@americanionicsinc.com";
   var ENDPOINT = "https://formsubmit.co/ajax/" + encodeURIComponent(TO);
-  var MAX_MB = 5;
-
   var form = document.getElementById("app");
   var btn = document.getElementById("send");
   var statusEl = document.getElementById("status");
@@ -222,32 +195,11 @@
     statusEl.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
-  // Format SSN as 123-45-6789
-  var ssn = document.getElementById("ssn");
-  ssn.addEventListener("input", function () {
-    var d = ssn.value.replace(/\D/g, "").slice(0, 9);
-    var out = d;
-    if (d.length > 5) out = d.slice(0, 3) + "-" + d.slice(3, 5) + "-" + d.slice(5);
-    else if (d.length > 3) out = d.slice(0, 3) + "-" + d.slice(3);
-    ssn.value = out;
-  });
-
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     statusEl.className = "status";
 
     if (!form.checkValidity()) { form.reportValidity(); return; }
-    if (ssn.value.replace(/\D/g, "").length !== 9) {
-      show("Enter your full 9-digit Social Security Number.", "err"); ssn.focus(); return;
-    }
-    var files = [document.getElementById("idfront"), document.getElementById("idback")];
-    for (var i = 0; i < files.length; i++) {
-      var f = files[i].files[0];
-      if (f && f.size > MAX_MB * 1024 * 1024) {
-        show("Each ID photo must be under " + MAX_MB + " MB. Choose a smaller photo and try again.", "err"); return;
-      }
-    }
-
     btn.disabled = true;
     btn.textContent = "Sending…";
 

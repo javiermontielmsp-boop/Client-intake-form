@@ -131,11 +131,7 @@
     <p>Financing application. It takes about 3 minutes.</p>
   </header>
 
-  <form id="app" novalidate>
-    <!-- FormSubmit settings -->
-    <input type="hidden" name="_subject" value="New American Ionics financing application">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="false">
+  <form id="app" action="https://script.google.com/macros/s/AKfycbyu0wXDItB1TrPD6v6_dvOD3S1RQAABP7ySJwaWAu__59Jys2_YdpGtiE3dgQeoHtHzlw/exec" method="post" novalidate>
     <div class="hp" aria-hidden="true"><label>Leave blank <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
 
     <fieldset>
@@ -183,8 +179,6 @@
 
 <script>
 (function () {
-  var TO = "Montiel.ryan@gmail.com";
-  var ENDPOINT = "https://formsubmit.co/ajax/" + encodeURIComponent(TO);
   var form = document.getElementById("app");
   var btn = document.getElementById("send");
   var statusEl = document.getElementById("status");
@@ -202,23 +196,7 @@
     if (!form.checkValidity()) { form.reportValidity(); return; }
     btn.disabled = true;
     btn.textContent = "Sending…";
-
-    fetch(ENDPOINT, { method: "POST", body: new FormData(form), headers: { "Accept": "application/json" } })
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j }; }); })
-      .then(function (res) {
-        if (res.ok && String(res.body.success) === "true") {
-          form.reset();
-          form.style.display = "none";
-          show("Application received. Thank you. We will contact you shortly.", "ok");
-        } else {
-          throw new Error(res.body && res.body.message ? res.body.message : "Send failed");
-        }
-      })
-      .catch(function () {
-        show("Your application did not send. Check your connection and try again.", "err");
-        btn.disabled = false;
-        btn.textContent = "Send application";
-      });
+    form.submit();
   });
 })();
 </script>
